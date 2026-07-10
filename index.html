@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Vérité — Customer Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card" id="loginView">
+    <div class="brand">
+      <div class="brand-logo">MV</div>
+      <h1>Maison Vérité</h1>
+      <p>Sign in to access your exclusive collections</p>
+    </div>
+
+    <button class="btn btn-ms" onclick="openMSModal()">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 21 21" fill="none">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+        </svg>
+      </span>
+      Continue with Microsoft
+    </button>
+
+    <button class="btn btn-google" onclick="simulateGoogle()">
+      <span class="icon">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#EA4335" d="M12 5.04c1.86 0 3.52.64 4.83 1.9l3.62-3.62C17.95 1.19 15.24 0 12 0 7.27 0 3.18 2.69 1.23 6.61l4.2 3.26C6.32 6.78 8.93 5.04 12 5.04z"/>
+          <path fill="#4285F4" d="M23.5 12.23c0-.86-.08-1.68-.22-2.48H12v4.7h6.45c-.28 1.48-1.11 2.73-2.36 3.57l3.82 2.96c2.23-2.06 3.59-5.09 3.59-8.75z"/>
+          <path fill="#FBBC05" d="M5.43 9.87l-4.2-3.26C.63 8.53 0 10.2 0 12s.63 3.47 1.77 4.99l4.16-3.24c-.45-1.34-.45-2.78 0-4.12z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.82-2.96c-1.07.72-2.44 1.15-4.11 1.15-3.07 0-5.68-1.74-6.99-4.27l-4.16 3.24C3.18 21.31 7.27 24 12 24z"/>
+        </svg>
+      </span>
+      Continue with Google
+    </button>
+
+    <div class="divider">or</div>
+
+    <input type="email" id="emailInput" placeholder="Enter your email address" />
+    <p class="hint">We'll send you a secure magic link to sign in instantly. No password needed.</p>
+
+    <button class="btn btn-primary" onclick="sendMagicLink()">Send Magic Link</button>
+
+    <p class="footer-text">By signing in, you agree to our Terms and Privacy Policy.</p>
+  </div>
+
+  <div class="dashboard hidden" id="dashboardView">
+    <div class="dash-header">
+      <div>
+        <h2>Customer Directory</h2>
+        <p class="dash-subtitle">Track every customer interaction and login</p>
+      </div>
+      <div class="dash-actions">
+        <div class="user-pill">
+          <div class="avatar" id="userAvatar">A</div>
+          <span id="userName">Admin</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Customers</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Microsoft Logins</div>
+        <div class="stat-value" id="statMS">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Google Logins</div>
+        <div class="stat-value" id="statGoogle">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Magic Links Sent</div>
+        <div class="stat-value" id="statMagic">0</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3>Recent Customer Logins</h3>
+        <span class="badge" id="liveBadge">Live</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Customer</th><th>Method</th><th>Status</th><th>Last Active</th></tr>
+        </thead>
+        <tbody id="customerTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="msModal" class="ms-modal" onclick="if(event.target===this)closeMSModal()">
+    <div class="ms-modal-card">
+      <div class="brand-logo" style="background:#0078d4; color:white;">M</div>
+      <h3>Microsoft Sign In</h3>
+      <p>Enter your Microsoft work or school account to continue to Maison Vérité.</p>
+      <input type="email" id="msEmail" placeholder="someone@company.com" />
+      <input type="text" id="msName" placeholder="Full Name" />
+      <div class="modal-actions">
+        <button class="btn ghost-btn" onclick="closeMSModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="completeMSLogin()">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p class="loading-text">Authenticating...</p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
